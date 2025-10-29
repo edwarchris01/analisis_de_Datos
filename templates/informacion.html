@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Estadísticas Económicas del Chocó</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00A86B",
+                        "background-light": "#F8F9FA",
+                        "background-dark": "#101c22",
+                        "card-light": "#FFFFFF",
+                        "card-dark": "#1A2830",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'custom': '0 10px 40px -10px rgba(0, 168, 107, 0.2)',
+                    }
+                },
+            },
+        }
+       
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+                'FILL' 0,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .fade-in-up {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<header class="sticky top-0 w-full z-20 bg-card-light/80 dark:bg-card-dark/80 backdrop-blur-sm shadow-sm transition-all duration-300">
+<div class="container mx-auto px-6 flex items-center justify-between h-20">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl">bar_chart</span>
+<h1 class="text-xl font-bold text-gray-900 dark:text-white">Estadísticas Chocó</h1>
+</div>
+<nav class="hidden md:flex items-center space-x-2">
+  <a href="/"
+     class="rounded-md px-3 py-2 text-sm font-medium 
+     {% if request.path == '/' %}
+       bg-primary-light font-bold text-primary dark:bg-primary/20 dark:text-primary
+     {% else %}
+       text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700
+     {% endif %}">
+    Inicio
+  </a>
+
+  <a href="/comercio"
+     class="rounded-md px-3 py-2 text-sm font-medium 
+     {% if request.path == '/comercio' %}
+       bg-primary-light font-bold text-primary dark:bg-primary/20 dark:text-primary
+     {% else %}
+       text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700
+     {% endif %}">
+    Comercio
+  </a>
+
+  <a href="/industria"
+     class="rounded-md px-3 py-2 text-sm font-medium 
+     {% if request.path == '/industria' %}
+       bg-primary-light font-bold text-primary dark:bg-primary/20 dark:text-primary
+     {% else %}
+       text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700
+     {% endif %}">
+    Industria
+  </a>
+
+  <a href="/turismo"
+     class="rounded-md px-3 py-2 text-sm font-medium 
+     {% if request.path == '/turismo' %}
+       bg-primary-light font-bold text-primary dark:bg-primary/20 dark:text-primary
+     {% else %}
+       text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700
+     {% endif %}">
+    Turismo
+  </a>
+  <a href="/informacion"
+     class="rounded-md px-3 py-2 text-sm font-medium 
+     {% if request.path == '/informacion' %}
+       bg-primary-light font-bold text-primary dark:bg-primary/20 dark:text-primary
+     {% else %}
+       text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700
+     {% endif %}">
+    informacion
+  </a>
+</nav>
+<div class="flex items-center gap-2">
+
+<button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700" id="theme-toggle">
+<span class="material-symbols-outlined text-gray-600 dark:text-gray-300 dark:hidden" id="light-icon">light_mode</span>
+<span class="material-symbols-outlined text-gray-600 dark:text-gray-300 hidden" id="dark-icon">dark_mode</span>
+</button>
+</div>
+</header>
+<main class="flex-1">
+<section class="py-16 sm:py-24 bg-background-light dark:bg-background-dark" id="introduction">
+<div class="container mx-auto px-6">
+<div class="grid md:grid-cols-2 gap-12 items-center">
+<div class="fade-in-up">
+<span class="text-primary font-semibold">Introducción</span>
+<h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mt-2 mb-4">Comprendiendo la Economía del Chocó</h2>
+<p class="text-gray-600 dark:text-gray-400 text-lg leading-relaxed">
+                            Las estadísticas económicas son fundamentales para entender la dinámica de una región. En el Chocó, un departamento con una riqueza natural y cultural inigualable, los datos se convierten en una herramienta poderosa para el desarrollo sostenible. Esta plataforma busca democratizar el acceso a información clave sobre los sectores de Comercio, Industria y Turismo, permitiendo a actores públicos, privados y a la ciudadanía en general, tomar decisiones informadas que impulsen el crecimiento, la equidad y el bienestar en todos los municipios.
+                        </p>
+</div>
+<div class="fade-in-up" style="animation-delay: 0.2s;">
+<img alt="Mapa del Chocó con iconos representativos de la economía" class="rounded-xl shadow-lg w-full h-auto object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmJWK_DQbKEjHTnXrfjV6GrCp-vsxGxDquwxzPaeHic2pOlTKFfMUZHJkB5H_UnKoYQ-Zjyw19305nxKMneH2JMJpp_DxA9bAXjS_SAquPxv84e8nY8rgQ0BKqY2SIp73ZDZd9njw3FAM1Z1aMULh9AjnYdSfrUpZgyYVSNQKqoh0iYKmgytWLbHJpnTI9OgSI_T3DdDEaYT_xLnNmY0pSj-Rgihgahe2Z6TQTNDWEIYFhlxYBcdlFkcaSRePhdCtvpToKUAaDBpBk"/>
+</div>
+</div>
+</div>
+</section>
+<section class="py-16 sm:py-24 bg-card-light dark:bg-card-dark" id="methodology">
+<div class="container mx-auto px-6">
+<div class="grid md:grid-cols-2 gap-12 items-center">
+<div class="order-2 md:order-1 fade-in-up">
+<img alt="Infografía del proceso de recolección de datos" class="rounded-xl shadow-lg w-full h-auto object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGwnN4qFrIJGZCOSpHug3FQcwVp8E0Vk6JvIdlioILEXNr0jYJrFrE9ni-k93GTXIK5N-CL0bL5arBGJCGRp9tDY5h0bxQz8ksSBtKegxivDLipbsqlGgN87jDMfwE5fwZUPbP3FEEwxXABzTiSC-v2ESg44lOk59nBrDMc8TQ55j-ou5x-WW4GMVo5Gec_Rpdw2lidklBMIYCDf97VJiaRkTMMyKIPNDepjraiBCboTyk4Z-XsYOruHw66Prs__dEwDl4NYH-w2MO"/>
+</div>
+<div class="order-1 md:order-2 fade-in-up" style="animation-delay: 0.2s;">
+<span class="text-primary font-semibold">Fuentes y Metodología</span>
+<h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mt-2 mb-4">Datos Confiables y Transparentes</h2>
+<p class="text-gray-600 dark:text-gray-400 text-lg leading-relaxed mb-6">
+                            La información presentada en esta plataforma proviene principalmente de los registros administrativos de la <span class="font-semibold text-gray-700 dark:text-gray-300">Cámara de Comercio del Chocó</span>. Estos datos son recolectados, procesados y anonimizados siguiendo rigurosos estándares para garantizar su confiabilidad y proteger la privacidad de los agentes económicos.
+                        </p>
+<div class="space-y-4">
+<div class="flex items-start gap-4">
+<div class="flex-shrink-0 h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xl">source</span>
+</div>
+<div>
+<h4 class="font-bold text-gray-800 dark:text-gray-200">Recopilación</h4>
+<p class="text-gray-600 dark:text-gray-400">Extracción de datos del Registro Único Empresarial y Social (RUES).</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="flex-shrink-0 h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xl">analytics</span>
+</div>
+<div>
+<h4 class="font-bold text-gray-800 dark:text-gray-200">Procesamiento</h4>
+<p class="text-gray-600 dark:text-gray-400">Limpieza, validación y agregación de datos a nivel municipal y por sector.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="flex-shrink-0 h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xl">visibility</span>
+</div>
+<div>
+<h4 class="font-bold text-gray-800 dark:text-gray-200">Visualización</h4>
+<p class="text-gray-600 dark:text-gray-400">Generación de gráficos interactivos para una fácil interpretación.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-16 sm:py-24 bg-background-light dark:bg-background-dark" id="objectives">
+<div class="container mx-auto px-6 text-center">
+<h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">Objetivos de la Plataforma</h2>
+<p class="mt-4 text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">Nuestra misión es transformar datos en conocimiento accionable para el progreso del Chocó.</p>
+<div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-card-light dark:bg-card-dark p-8 rounded-xl shadow-md border border-gray-200 dark:border-gray-700 fade-in-up">
+<div class="flex items-center justify-center h-16 w-16 rounded-full bg-primary/10 mb-6 mx-auto">
+<span class="material-symbols-outlined text-primary text-4xl">lightbulb</span>
+</div>
+<h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Fomentar Decisiones Informadas</h3>
+<p class="text-gray-600 dark:text-gray-400">Proveer a líderes y emprendedores datos actualizados para la planificación estratégica y la identificación de oportunidades.</p>
+</div>
+<div class="bg-card-light dark:bg-card-dark p-8 rounded-xl shadow-md border border-gray-200 dark:border-gray-700 fade-in-up" style="animation-delay: 0.2s;">
+<div class="flex items-center justify-center h-16 w-16 rounded-full bg-primary/10 mb-6 mx-auto">
+<span class="material-symbols-outlined text-primary text-4xl">monitoring</span>
+</div>
+<h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Monitorear el Crecimiento</h3>
+<p class="text-gray-600 dark:text-gray-400">Ofrecer una visión clara del comportamiento de los sectores clave a lo largo del tiempo, facilitando el seguimiento de políticas públicas.</p>
+</div>
+<div class="bg-card-light dark:bg-card-dark p-8 rounded-xl shadow-md border border-gray-200 dark:border-gray-700 fade-in-up" style="animation-delay: 0.4s;">
+<div class="flex items-center justify-center h-16 w-16 rounded-full bg-primary/10 mb-6 mx-auto">
+<span class="material-symbols-outlined text-primary text-4xl">groups</span>
+</div>
+<h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Promover la Transparencia</h3>
+<p class="text-gray-600 dark:text-gray-400">Facilitar el acceso público a la información económica, fortaleciendo la participación ciudadana y la rendición de cuentas.</p>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+<script>
+ // Theme toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            const lightIcon = document.getElementById('light-icon');
+            const darkIcon = document.getElementById('dark-icon');
+            themeToggle.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                lightIcon.classList.toggle('hidden');
+                darkIcon.classList.toggle('hidden');
+            });
+            // Check system preference
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                 if(!document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.add('dark');
+                    lightIcon.classList.add('hidden');
+                    darkIcon.classList.remove('hidden');
+                 }
+            } else {
+                 if(document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    lightIcon.classList.remove('hidden');
+                    darkIcon.classList.add('hidden');
+                 }
+            }
+        </script>
+<footer class="bg-card-light dark:bg-card-dark py-8 border-t border-gray-200 dark:border-gray-700">
+<div class="container mx-auto px-6 text-center text-gray-500 dark:text-gray-400 text-sm">
+<p>Fuente de Datos: Cámara de Comercio del Chocó. © 2024 Estadísticas Económicas del Chocó.</p>
+<p>Desarrollado con Python, JavaScript y HTML.</p>
+</div>
+</footer>
+</div>
+</body></html>

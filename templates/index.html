@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Estadísticas Económicas del Chocó</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00A86B",
+                        "background-light": "#F8F9FA",
+                        "background-dark": "#101c22",
+                        "card-light": "#FFFFFF",
+                        "card-dark": "#1A2830",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'custom': '0 10px 40px -10px rgba(0, 168, 107, 0.2)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+                'FILL' 0,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24
+        }
+        .hero-bg {
+            background-image: linear-gradient(to right, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1629814467566-5743b878345c?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+            background-size: cover;
+            background-position: center;
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .fade-in-up {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<header class="absolute top-0 left-0 w-full z-10 py-4">
+<div class="container mx-auto px-6 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-white text-3xl">bar_chart</span>
+<h1 class="text-xl font-bold text-white">Estadísticas Chocó</h1>
+</div>
+<nav>
+<div class="flex items-center gap-2">
+
+<button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700" id="theme-toggle">
+<span class="material-symbols-outlined text-gray-600 dark:text-gray-300 dark:hidden" id="light-icon">light_mode</span>
+<span class="material-symbols-outlined text-gray-600 dark:text-gray-300 hidden" id="dark-icon">dark_mode</span>
+</button>
+</div>
+</nav>
+</div>
+</header>
+<main class="flex-1">
+<section class="relative hero-bg text-white h-[60vh] md:h-[70vh] flex items-center justify-center text-center">
+<div class="container mx-auto px-6 z-10">
+<h2 class="text-4xl md:text-6xl font-black leading-tight tracking-tighter fade-in-up" style="animation-delay: 0.2s;">Descubre el Potencial Económico del Chocó</h2>
+<p class="mt-4 text-lg md:text-xl max-w-3xl mx-auto fade-in-up" style="animation-delay: 0.4s;">Datos y estadísticas clave para impulsar el desarrollo en Comercio, Industria y Turismo. Explora, analiza y toma decisiones informadas.</p>
+<a class="mt-8 inline-block bg-primary hover:bg-primary/90 text-white rounded-lg px-8 py-3 text-lg font-bold transition-all duration-300 transform hover:scale-105 shadow-custom fade-in-up" href="#explore" style="animation-delay: 0.6s;">
+                        Empezar a Explorar
+                    </a>
+</div>
+</section>
+<section class="py-16 sm:py-24 bg-background-light dark:bg-background-dark" id="explore">
+<div class="container mx-auto px-6">
+<div class="text-center mb-12">
+<h3 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">Navega por Sectores Económicos</h3>
+<p class="mt-2 text-lg text-gray-600 dark:text-gray-400">Datos para la acción: Impulsando el progreso del Chocó.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="bg-card-light dark:bg-card-dark rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden card-hover fade-in-up" style="animation-delay: 0.2s;">
+<div class="p-8">
+<div class="flex items-center justify-center h-16 w-16 rounded-full bg-primary/10 mb-6">
+<span class="material-symbols-outlined text-primary text-4xl">store</span>
+</div>
+<h4 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Comercio</h4>
+<p class="text-gray-600 dark:text-gray-400 mb-6">Analiza la dinámica comercial, el número de establecimientos y el impacto en el empleo local.</p>
+<a class="font-bold text-primary hover:underline flex items-center gap-2 group" href="/comercio">
+                                    Ver estadísticas
+                                    <span class="material-symbols-outlined transition-transform duration-300 group-hover:translate-x-1">arrow_forward</span>
+</a>
+</div>
+<div class="bg-gray-50 dark:bg-gray-800/50 px-8 py-4">
+<div class="h-20 flex items-end justify-between">
+<div class="w-1/4 h-[30%] bg-primary/20 rounded-t-md"></div>
+<div class="w-1/4 h-[60%] bg-primary/40 rounded-t-md"></div>
+<div class="w-1/4 h-[45%] bg-primary/60 rounded-t-md"></div>
+<div class="w-1/4 h-[80%] bg-primary rounded-t-md"></div>
+</div>
+</div>
+</div>
+<div class="bg-card-light dark:bg-card-dark rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden card-hover fade-in-up" style="animation-delay: 0.4s;">
+<div class="p-8">
+<div class="flex items-center justify-center h-16 w-16 rounded-full bg-primary/10 mb-6">
+<span class="material-symbols-outlined text-primary text-4xl">factory</span>
+</div>
+<h4 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Industria</h4>
+<p class="text-gray-600 dark:text-gray-400 mb-6">Explora datos sobre producción, innovación y crecimiento del sector industrial chocoano.</p>
+<a class="font-bold text-primary hover:underline flex items-center gap-2 group" href="/industria">
+                                    Ver estadísticas
+                                    <span class="material-symbols-outlined transition-transform duration-300 group-hover:translate-x-1">arrow_forward</span>
+</a>
+</div>
+<div class="bg-gray-50 dark:bg-gray-800/50 px-8 py-4">
+<div class="h-20 flex items-end justify-between">
+<div class="w-1/4 h-[50%] bg-primary/20 rounded-t-md"></div>
+<div class="w-1/4 h-[30%] bg-primary/40 rounded-t-md"></div>
+<div class="w-1/4 h-[75%] bg-primary/60 rounded-t-md"></div>
+<div class="w-1/4 h-[60%] bg-primary rounded-t-md"></div>
+</div>
+</div>
+</div>
+<div class="bg-card-light dark:bg-card-dark rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden card-hover fade-in-up" style="animation-delay: 0.6s;">
+<div class="p-8">
+<div class="flex items-center justify-center h-16 w-16 rounded-full bg-primary/10 mb-6">
+<span class="material-symbols-outlined text-primary text-4xl">beach_access</span>
+</div>
+<h4 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Turismo</h4>
+<p class="text-gray-600 dark:text-gray-400 mb-6">Descubre cifras sobre visitantes, ocupación hotelera y el potencial turístico de la región.</p>
+<a class="font-bold text-primary hover:underline flex items-center gap-2 group" href="/turismo">
+                                    Ver estadísticas
+                                    <span class="material-symbols-outlined transition-transform duration-300 group-hover:translate-x-1">arrow_forward</span>
+</a>
+</div>
+<div class="bg-gray-50 dark:bg-gray-800/50 px-8 py-4">
+<div class="h-20 flex items-end justify-between">
+<div class="w-1/4 h-[20%] bg-primary/20 rounded-t-md"></div>
+<div class="w-1/4 h-[50%] bg-primary/40 rounded-t-md"></div>
+<div class="w-1/4 h-[85%] bg-primary/60 rounded-t-md"></div>
+<div class="w-1/4 h-[70%] bg-primary rounded-t-md"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-background-light dark:bg-background-dark py-8 border-t border-gray-200 dark:border-gray-700">
+<div class="container mx-auto px-6 text-center text-gray-500 dark:text-gray-400 text-sm">
+<p>Fuente de Datos: Cámara de Comercio del Chocó. © 2024 Estadísticas Económicas del Chocó.</p>
+<p>Desarrollado con Python y HTML.</p>
+</div>
+</footer>
+</div>
+<script>
+ // Theme toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            const lightIcon = document.getElementById('light-icon');
+            const darkIcon = document.getElementById('dark-icon');
+            themeToggle.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                lightIcon.classList.toggle('hidden');
+                darkIcon.classList.toggle('hidden');
+            });
+            // Check system preference
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                 if(!document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.add('dark');
+                    lightIcon.classList.add('hidden');
+                    darkIcon.classList.remove('hidden');
+                 }
+            } else {
+                 if(document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    lightIcon.classList.remove('hidden');
+                    darkIcon.classList.add('hidden');
+                 }
+            }
+        </script>
+</body></html>

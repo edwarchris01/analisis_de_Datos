@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Estadísticas de Turismo - Chocó</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+                'FILL' 0,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .fade-in-up {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+    </style>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00A86B",
+                        "background-light": "#F8F9FA",
+                        "background-dark": "#101c22",
+                        "card-light": "#FFFFFF",
+                        "card-dark": "#1A2830",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'custom': '0 10px 40px -10px rgba(0, 168, 107, 0.2)',
+                    }
+                },
+            },
+        }
+
+         
+        
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<header class="bg-card-light dark:bg-card-dark border-b border-border-light dark:border-border-dark shadow-sm sticky top-0 z-20">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex h-16 items-center justify-between">
+<div class="flex items-center gap-3">
+<a class="flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-primary text-3xl">bar_chart_4_bars</span>
+<h1 class="text-xl font-bold text-gray-800 dark:text-white">Estadísticas Chocó</h1>
+</a>
+</div>
+<nav class="hidden md:flex items-center space-x-2">
+  <a href="/"
+     class="rounded-md px-3 py-2 text-sm font-medium 
+     {% if request.path == '/' %}
+       bg-primary-light font-bold text-primary dark:bg-primary/20 dark:text-primary
+     {% else %}
+       text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700
+     {% endif %}">
+    Inicio
+  </a>
+
+  <a href="/comercio"
+     class="rounded-md px-3 py-2 text-sm font-medium 
+     {% if request.path == '/comercio' %}
+       bg-primary-light font-bold text-primary dark:bg-primary/20 dark:text-primary
+     {% else %}
+       text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700
+     {% endif %}">
+    Comercio
+  </a>
+
+  <a href="/industria"
+     class="rounded-md px-3 py-2 text-sm font-medium 
+     {% if request.path == '/industria' %}
+       bg-primary-light font-bold text-primary dark:bg-primary/20 dark:text-primary
+     {% else %}
+       text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700
+     {% endif %}">
+    Industria
+  </a>
+
+  <a href="/turismo"
+     class="rounded-md px-3 py-2 text-sm font-medium 
+     {% if request.path == '/turismo' %}
+       bg-primary-light font-bold text-primary dark:bg-primary/20 dark:text-primary
+     {% else %}
+       text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700
+     {% endif %}">
+    Turismo
+  </a>
+  <a href="/informacion"
+     class="rounded-md px-3 py-2 text-sm font-medium 
+     {% if request.path == '/informacion' %}
+       bg-primary-light font-bold text-primary dark:bg-primary/20 dark:text-primary
+     {% else %}
+       text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700
+     {% endif %}">
+    informacion
+  </a>
+</nav>
+
+
+<div class="flex items-center gap-2">
+
+<button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700" id="theme-toggle">
+<span class="material-symbols-outlined text-gray-600 dark:text-gray-300 dark:hidden" id="light-icon">light_mode</span>
+<span class="material-symbols-outlined text-gray-600 dark:text-gray-300 hidden" id="dark-icon">dark_mode</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1">
+<section class="py-12 md:py-16">
+<div class="container mx-auto px-6">
+<div class="text-center mb-10">
+<span class="material-symbols-outlined text-primary text-5xl mb-2">beach_access</span>
+<h2 class="text-4xl md:text-5xl font-black text-gray-900 dark:text-white">Sector Turismo</h2>
+<p class="mt-2 text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">Visualiza datos clave sobre el flujo de visitantes, ocupación hotelera y más en los municipios del Chocó.</p>
+</div> 
+
+<div class="sticky top-[80px] z-10 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-sm py-4 mb-8 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 fade-in-up">
+<div class="container mx-auto px-6">
+    <form action="{{ url_for('turismo') }}" method="POST">
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 items-center">
+    <div>
+   <label class="text-sm font-medium text-gray-700 dark:text-gray-300" for="activity-filter">Municipios</label>
+        <select name="municipio" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-primary focus:ring-primary dark:bg-card-dark dark:text-white sm:text-sm" id="activity-filter">
+
+            <option value="Todos">Todos los municipios</option>
+            {% for m in municipios %}
+                <option value="{{ m }}">{{ m }}</option>
+            {% endfor %}
+        </select>
+</div>
+    <div>
+        <label class="text-sm font-medium text-gray-700 dark:text-gray-300" for="activity-filter">Municipios</label>
+         <select name="subcategoria" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-primary focus:ring-primary dark:bg-card-dark dark:text-white sm:text-sm" id="activity-filter">
+            <option value="Todas">Todas las categorías</option>
+            {% for s in subcategorias %}
+                <option value="{{ s }}">{{ s }}</option>
+            {% endfor %}
+        </select>
+   </div>
+  <div>
+  <label class="text-sm font-medium text-gray-700 dark:text-gray-300" for="activity-filter">Municipios</label>
+        <select name="año" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 shadow-sm  focus:border-primary focus:ring-primary dark:bg-card-dark dark:text-white sm:text-sm" id="activity-filter">
+            <option value="Todos">Todos los años</option>
+            {% for a in años %}
+                <option value="{{ a }}">{{ a }}</option>
+            {% endfor %}
+        </select>
+        </div>
+
+        <div class="md:col-span-3 lg:col-span-1 flex justify-end">
+<button type="submit"   class="w-full lg:w-auto inline-flex items-center justify-center gap-2 bg-green-500 text-white px-4 py-2 rounded rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-background-dark">
+<span class="material-symbols-outlined text-lg">filter_alt</span>
+                                    Aplicar Filtros
+                                </button>
+                                 </form>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 bg-card-light dark:bg-card-dark p-6 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 fade-in-up" style="animation-delay: 0.2s;">
+<div class="flex justify-between items-center mb-4">
+<div>
+<h4 class="text-xl font-bold text-gray-900 dark:text-white">Flujo de Visitantes (Mensual)</h4>
+<p class="text-sm text-gray-500 dark:text-gray-400"></p>
+</div>
+<button class="flex items-center gap-2 text-sm text-primary font-medium hover:underline">
+<span class="material-symbols-outlined text-base">download</span>Descargar Datos
+                            </button>
+</div>
+
+
+<div class="h-80 md:h-96">
+<canvas id="barChart"></canvas>
+</div>
+</div>
+<div class="bg-card-light dark:bg-card-dark p-6 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 fade-in-up" style="animation-delay: 0.4s;">
+<div class="flex justify-between items-center mb-4">
+<div>
+<h4 class="text-xl font-bold text-gray-900 dark:text-white">Ingresos por Turismo</h4>
+<p class="text-sm text-gray-500 dark:text-gray-400">Por tipo de actividad</p>
+</div>
+<button class="flex items-center gap-2 text-sm text-primary font-medium hover:underline">
+<span class="material-symbols-outlined text-base">download</span>
+</button>
+</div>
+<div class="h-80 md:h-96">
+<canvas id="pieChart"></canvas>
+</div>
+</div>
+<div class="lg:col-span-3 bg-card-light dark:bg-card-dark p-6 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 fade-in-up" style="animation-delay: 0.6s;">
+<div class="flex justify-between items-center mb-4">
+<div>
+<h4 class="text-xl font-bold text-gray-900 dark:text-white">Ocupación Hotelera y Tendencias</h4>
+<p class="text-sm text-gray-500 dark:text-gray-400">Promedio mensual vs. Tendencia anual</p>
+</div>
+<button class="flex items-center gap-2 text-sm text-primary font-medium hover:underline">
+<span class="material-symbols-outlined text-base">download</span>Descargar Datos
+                            </button>
+</div>
+<div class="h-80 md:h-100">
+<canvas id="lineChart"></canvas>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-background-light dark:bg-background-dark py-8 border-t border-gray-200 dark:border-gray-700">
+<div class="container mx-auto px-6 text-center text-gray-500 dark:text-gray-400 text-sm">
+<p>Fuente de Datos: Cámara de Comercio del Chocó. © 2024 Estadísticas Económicas del Chocó.</p>
+<p>Desarrollado con Python, JavaScript y HTML.</p>
+</div>
+</footer>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const flujoMensual = {{ flujo_mensual | tojson }};
+    const radarLabels = {{ radar_labels | tojson }};
+    const radarData = {{ radar_data | tojson }};
+    const ocupacionData = {{ ocupacion_data | tojson }};
+    const tendenciaData = {{ tendencia_data | tojson }};
+
+
+    // === Funciones auxiliares para colores ===
+    const isDark = document.documentElement.classList.contains("dark");
+    const primaryColor = "#1193d4";
+    const textColor = isDark ? "#F8F9FA" : "#1A2830";
+    const gridColor = isDark ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.1)";
+
+    // === Flujo de Visitantes (Barras) ===
+    new Chart(document.getElementById('barChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],
+            datasets: [{
+                label: 'Flujo de Visitantes',
+                data: flujoMensual,
+                backgroundColor: primaryColor + "99",
+                borderColor: primaryColor,
+                borderWidth: 1,
+                borderRadius: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: isDark ? "#1A2830" : "#FFFFFF",
+                    titleColor: textColor,
+                    bodyColor: textColor
+                }
+            },
+            scales: {
+                y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: textColor } },
+                x: { grid: { display: false }, ticks: { color: textColor } }
+            }
+        }
+    });
+
+ /// ======= Gráfico de pastel (activos por turismo) =======
+const ctxPie = document.getElementById('pieChart').getContext('2d');
+
+new Chart(ctxPie, {
+    type: 'doughnut',
+    data: {
+        labels: {{ radar_labels | tojson }},
+        datasets: [{
+            label: 'Porcentaje de activos turísticos',
+            data: {{ radar_data | tojson }},
+            backgroundColor: [
+                '#1E88E5', '#43A047', '#FB8C00', '#E53935', '#8E24AA'
+            ],
+            hoverOffset: 10,
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: {
+                    padding: 15,
+                    boxWidth: 14
+                }
+            },
+            tooltip: {
+                callbacks: {
+                    label: function (context) {
+                        return `${context.label}: ${context.parsed.toFixed(1)}%`;
+                    }
+                }
+            },
+            title: {
+                display: true,
+                text: 'Distribución porcentual de activos turísticos',
+                font: { size: 16 }
+            }
+        }
+    }
+});
+
+
+    // === Ocupación Hotelera (Líneas) ===
+    new Chart(document.getElementById('lineChart'), {
+        type: 'line',
+        data: {
+            labels: ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],
+            datasets: [
+                {
+                    label: 'Ocupación (%)',
+                    data: ocupacionData,
+                    borderColor: primaryColor,
+                    backgroundColor: primaryColor + "33",
+                    fill: true,
+                    tension: 0.4
+                },
+                {
+                    label: 'Tendencia Anual',
+                    data: tendenciaData,
+                    borderColor: 'rgba(255,99,132,1)',
+                    borderDash: [5,5],
+                    tension: 0.4,
+                    fill: false
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+               maintainAspectRatio: false,
+            plugins: { legend: { position: 'top' } },
+            scales: {
+                y: { grid: { color: gridColor }, ticks: { color: textColor } },
+                x: { grid: { display: false }, ticks: { color: textColor } }
+            }
+        }
+    });
+
+         // Theme toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            const lightIcon = document.getElementById('light-icon');
+            const darkIcon = document.getElementById('dark-icon');
+            themeToggle.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                lightIcon.classList.toggle('hidden');
+                darkIcon.classList.toggle('hidden');
+            });
+            // Check system preference
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                 if(!document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.add('dark');
+                    lightIcon.classList.add('hidden');
+                    darkIcon.classList.remove('hidden');
+                 }
+            } else {
+                 if(document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    lightIcon.classList.remove('hidden');
+                    darkIcon.classList.add('hidden');
+                 }
+            }
+});
+</script>
+
+</body></html>

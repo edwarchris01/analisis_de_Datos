@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Estadísticas del Sector Industria - Chocó</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+                'FILL' 0,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .fade-in-up {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+    </style>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00A86B",
+                        "background-light": "#F8F9FA",
+                        "background-dark": "#101c22",
+                        "card-light": "#FFFFFF",
+                        "card-dark": "#1A2830",
+                        "text-light": "#1F2937",
+                        "text-dark": "#E5E7EB",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                    },
+                    boxShadow: {
+                        'custom': '0 10px 40px -10px rgba(0, 168, 107, 0.2)',
+                        'chart': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)'
+                    }
+                },
+            },
+        }
+
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
+<div class="relative flex min-h-screen w-full flex-col group/design-root">
+<header class="bg-card-light dark:bg-card-dark border-b border-border-light dark:border-border-dark shadow-sm sticky top-0 z-20">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex h-16 items-center justify-between">
+<div class="flex items-center gap-3">
+<a class="flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-primary text-3xl">bar_chart_4_bars</span>
+<h1 class="text-xl font-bold text-gray-800 dark:text-white">Estadísticas Chocó</h1>
+</a>
+</div>
+<nav class="hidden md:flex items-center space-x-2">
+  <a href="/"
+     class="rounded-md px-3 py-2 text-sm font-medium 
+     {% if request.path == '/' %}
+       bg-primary-light font-bold text-primary dark:bg-primary/20 dark:text-primary
+     {% else %}
+       text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700
+     {% endif %}">
+    Inicio
+  </a>
+
+  <a href="/comercio"
+     class="rounded-md px-3 py-2 text-sm font-medium 
+     {% if request.path == '/comercio' %}
+       bg-primary-light font-bold text-primary dark:bg-primary/20 dark:text-primary
+     {% else %}
+       text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700
+     {% endif %}">
+    Comercio
+  </a>
+
+  <a href="/industria"
+     class="rounded-md px-3 py-2 text-sm font-medium 
+     {% if request.path == '/industria' %}
+       bg-primary-light font-bold text-primary dark:bg-primary/20 dark:text-primary
+     {% else %}
+       text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700
+     {% endif %}">
+    Industria
+  </a>
+
+  <a href="/turismo"
+     class="rounded-md px-3 py-2 text-sm font-medium 
+     {% if request.path == '/turismo' %}
+       bg-primary-light font-bold text-primary dark:bg-primary/20 dark:text-primary
+     {% else %}
+       text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700
+     {% endif %}">
+    Turismo
+  </a>
+  <a href="/informacion"
+     class="rounded-md px-3 py-2 text-sm font-medium 
+     {% if request.path == '/informacion' %}
+       bg-primary-light font-bold text-primary dark:bg-primary/20 dark:text-primary
+     {% else %}
+       text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700
+     {% endif %}">
+    informacion
+  </a>
+</nav>
+
+
+<div class="flex items-center gap-2">
+
+<button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700" id="theme-toggle">
+<span class="material-symbols-outlined text-gray-600 dark:text-gray-300 dark:hidden" id="light-icon">light_mode</span>
+<span class="material-symbols-outlined text-gray-600 dark:text-gray-300 hidden" id="dark-icon">dark_mode</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1">
+<section class="py-12 md:py-16">
+<div class="container mx-auto px-6">
+<div class="text-center mb-10 fade-in-up">
+<div class="inline-flex items-center justify-center h-16 w-16 rounded-full bg-primary/10 mb-4">
+<span class="material-symbols-outlined text-primary text-4xl">factory</span>
+</div>
+<h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight">Sector Industria</h2>
+<p class="mt-3 max-w-2xl mx-auto text-lg text-gray-600 dark:text-gray-400">Análisis detallado de la producción, empleo y tejido empresarial industrial en los municipios del Chocó.</p>
+</div>
+<div class="bg-card-light dark:bg-card-dark rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-8 shadow-sm fade-in-up" style="animation-delay: 0.2s;">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-end">
+<div>
+    <form id="filtroForm" action="/industria" method="get" class="flex flex-wrap gap-4 w-full justify-between">
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" for="municipality">Municipio</label>
+ <select name="municipio" class="border rounded-lg px-3 py-2 dark:bg-gray-800 dark:text-white w-full bg-background-light dark:bg-background-dark border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-primary focus:border-primary" id="municipality">
+      <option value="">Todos</option>
+      {% for m in municipios %}
+        <option value="{{ m }}" {% if m == municipio_actual %}selected{% endif %}>{{ m }}</option>
+      {% endfor %}
+    </select>
+</div>
+<div>
+<label class="block text-sm text-gray-600 dark:text-gray-300 mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" for="industry-type">Industria</label>
+    <select name="industria" class="border rounded-lg px-3 py-2 dark:bg-gray-800 dark:text-white w-full bg-background-light dark:bg-background-dark border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-primary focus:border-primary" id="industry-type">
+      <option value="">Todas</option>
+      {% for i in industrias %}
+        <option value="{{ i }}" {% if i == industria_actual %}selected{% endif %}>{{ i }}</option>
+      {% endfor %}
+    </select>
+  
+</div>
+  <div class="col-span-1 lg:col-span-2 flex justify-end gap-3">
+<button type="submit"  class=" bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg w-full md:w-auto flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white rounded-md px-6 py-2.5 font-semibold transition-all duration-300 transform hover:scale-105 shadow-custom">
+<span class="material-symbols-outlined text-xl">filter_alt</span>
+                                Aplicar Filtros
+                            </button>
+                            <button class="w-full md:w-auto flex items-center justify-center gap-2 bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 rounded-md px-6 py-2.5 font-semibold transition-colors">
+<span class="material-symbols-outlined text-xl">download</span>
+                                Descargar Datos
+                            </button>
+</div>
+     </form>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<div class="bg-card-light dark:bg-card-dark rounded-xl border border-gray-200 dark:border-gray-700 p-6 shadow-chart fade-in-up" style="animation-delay: 0.4s;">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-xl font-bold text-gray-900 dark:text-white">Producción por Municipio</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">En miles de millones COP</p>
+</div>
+<div class="flex gap-1 p-1 rounded-md bg-gray-100 dark:bg-gray-800">
+<button class="p-1.5 rounded bg-primary text-white"><span class="material-symbols-outlined text-lg">bar_chart</span></button>
+<button class="p-1.5 text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-700 rounded"><span class="material-symbols-outlined text-lg">show_chart</span></button>
+</div>
+</div>
+<div>
+<canvas id="productionChart"> </canvas>
+</div>
+</div>
+<div class="bg-card-light dark:bg-card-dark rounded-xl border border-gray-200 dark:border-gray-700 p-6 shadow-chart fade-in-up" style="animation-delay: 0.5s;">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-xl font-bold text-gray-900 dark:text-white">Evolución del Empleo Industrial</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">Número de empleados directos</p>
+</div>
+<div class="flex gap-1 p-1 rounded-md bg-gray-100 dark:bg-gray-800">
+<button class="p-1.5 text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-700 rounded"><span class="material-symbols-outlined text-lg">bar_chart</span></button>
+<button class="p-1.5 rounded bg-primary text-white"><span class="material-symbols-outlined text-lg">show_chart</span></button>
+</div>
+</div>
+<div>
+<canvas id="employmentChart"></canvas>
+</div>
+</div>
+<div class="bg-card-light dark:bg-card-dark rounded-xl border border-gray-200 dark:border-gray-700 p-6 shadow-chart fade-in-up" style="animation-delay: 0.6s;">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-xl font-bold text-gray-900 dark:text-white">Número de Empresas por Sector</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">Distribución por tipo de industria</p>
+</div>
+<div class="flex gap-1 p-1 rounded-md bg-gray-100 dark:bg-gray-800">
+<button class="p-1.5 rounded bg-primary text-white"><span class="material-symbols-outlined text-lg">bar_chart</span></button>
+<button class="p-1.5 text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-700 rounded"><span class="material-symbols-outlined text-lg">pie_chart</span></button>
+</div>
+</div>
+<div>
+<canvas id="companiesChart"></canvas>
+</div>
+</div>
+<div class="bg-card-light dark:bg-card-dark rounded-xl border border-gray-200 dark:border-gray-700 p-6 shadow-chart fade-in-up" style="animation-delay: 0.7s;">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-xl font-bold text-gray-900 dark:text-white">Comparativa de Productividad</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">Producción vs. Empleo</p>
+</div>
+<div class="flex gap-1 p-1 rounded-md bg-gray-100 dark:bg-gray-800">
+<button class="p-1.5 text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-700 rounded"><span class="material-symbols-outlined text-lg">bar_chart</span></button>
+<button class="p-1.5 rounded bg-primary text-white"><span class="material-symbols-outlined text-lg">stacked_line_chart</span></button>
+</div>
+</div>
+<div>
+<canvas id="productivityChart"></canvas>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-background-light dark:bg-background-dark py-8 border-t border-gray-200 dark:border-gray-700">
+<div class="container mx-auto px-6 text-center text-gray-500 dark:text-gray-400 text-sm">
+<p>Fuente de Datos: Cámara de Comercio del Chocó. © 2024 Estadísticas Económicas del Chocó.</p>
+<p>Desarrollado con Python, JavaScript y HTML.</p>
+</div>
+</footer>
+</div>
+<script>
+ document.addEventListener("DOMContentLoaded", function() {
+    // === Variables recibidas desde Flask ===
+    const productionLabels = {{ prod_labels | tojson | safe }};
+    const productionData = {{ prod_data | tojson | safe }};
+    const employmentLabels = {{ empleo_labels | tojson | safe }};
+    const employmentData = {{ empleo_data | tojson | safe }};
+    const companiesLabels = {{ empresas_labels | tojson | safe }};
+    const companiesData = {{ empresas_data | tojson | safe }};
+    const productivityLabels = {{ prod_municipios | tojson | safe }};
+    const productivityActivos = {{ prod_activos | tojson | safe }};
+    const productivityEmpleo = {{ prod_empleo | tojson | safe }};
+
+    // === Verifica si llegan datos (opcional debug) ===
+    console.log("Producción:", productionLabels, productionData);
+    console.log("Empleo:", employmentLabels, employmentData);
+
+    // === Colores y modo oscuro ===
+    const getThemeColor = (colorName) => tailwind.config.theme.extend.colors[colorName];
+    const isDarkMode = () => document.documentElement.classList.contains('dark');
+    const textColor = isDarkMode() ? getThemeColor('text-dark') : getThemeColor('text-light');
+    const gridColor = isDarkMode() ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)';
+
+    // === 1️⃣ Producción por Municipio (Barra) ===
+    new Chart(document.getElementById('productionChart'), {
+        type: 'bar',
+        data: {
+            labels: productionLabels,
+            datasets: [{
+                label: 'Producción (Miles de millones COP)',
+                data: productionData,
+                backgroundColor: getThemeColor('primary') + 'b3',
+                borderColor: getThemeColor('primary'),
+                borderWidth: 2,
+                borderRadius: 4,
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: textColor } },
+                x: { grid: { display: false }, ticks: { color: textColor } }
+            }
+        }
+    });
+
+    // === 2️⃣ Evolución del Empleo Industrial (Línea) ===
+    new Chart(document.getElementById('employmentChart'), {
+        type: 'line',
+        data: {
+            labels: employmentLabels,
+            datasets: [{
+                label: 'Nº Empleados',
+                data: employmentData,
+                fill: true,
+                backgroundColor: getThemeColor('primary') + '33',
+                borderColor: getThemeColor('primary'),
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { grid: { color: gridColor }, ticks: { color: textColor } },
+                x: { grid: { display: false }, ticks: { color: textColor } }
+            }
+        }
+    });
+
+    // === 3️⃣ Número de Empresas por Sector (Horizontal Bar) ===
+    new Chart(document.getElementById('companiesChart'), {
+        type: 'bar',
+        data: {
+            labels: companiesLabels,
+            datasets: [{
+                label: 'Nº de Empresas',
+                data: companiesData,
+                backgroundColor: ['#00A86B','#2E8B57','#3CB371','#66CDAA','#8FBC8F'],
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { grid: { display: false }, ticks: { color: textColor } },
+                x: { grid: { color: gridColor }, ticks: { color: textColor } }
+            }
+        }
+    });
+
+    // === 4️⃣ Comparativa de Productividad (Área) ===
+    new Chart(document.getElementById('productivityChart'), {
+        type: 'line',
+        data: {
+            labels: productivityLabels,
+            datasets: [
+                {
+                    label: 'Producción (Miles de millones COP)',
+                    data: productivityActivos,
+                    borderColor: getThemeColor('primary'),
+                    backgroundColor: getThemeColor('primary') + '80',
+                    fill: true
+                },
+                {
+                    label: 'Empleo / 10',
+                    data: productivityEmpleo,
+                    borderColor: '#9CA3AF',
+                    backgroundColor: '#9CA3AF4D',
+                    fill: true
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom', labels: { color: textColor, usePointStyle: true } }
+            },
+            scales: {
+                y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: textColor } },
+                x: { grid: { display: false }, ticks: { color: textColor } }
+            }
+        }
+    });
+    // Theme toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            const lightIcon = document.getElementById('light-icon');
+            const darkIcon = document.getElementById('dark-icon');
+            themeToggle.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                lightIcon.classList.toggle('hidden');
+                darkIcon.classList.toggle('hidden');
+            });
+            // Check system preference
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                 if(!document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.add('dark');
+                    lightIcon.classList.add('hidden');
+                    darkIcon.classList.remove('hidden');
+                 }
+            } else {
+                 if(document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    lightIcon.classList.remove('hidden');
+                    darkIcon.classList.add('hidden');
+                 }
+            }
+    });  
+    
+</script>
+
+</body></html>
