@@ -1,0 +1,12 @@
+version: '3.8'
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - .:/app
+    environment:
+      - FLASK_ENV=development
+    # Para desarrollo se usa gunicorn pero manteniendo el volumen para hot-reload de cambios
+    command: gunicorn --bind 0.0.0.0:5000 app:app
